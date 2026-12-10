@@ -126,6 +126,9 @@ python -m venv .venv
 .venv/bin/ruff check . && .venv/bin/ruff format --check .
 ```
 
+Publishing a GitHub release publishes the package to PyPI if the release's tag is `v` followed by the
+package version (for example v0.2.0) and the tagged commit is on main.
+
 ## Contributing
 
 Open pull requests against the `develop` branch, not `main`. Before you open one, make sure the tests and the
