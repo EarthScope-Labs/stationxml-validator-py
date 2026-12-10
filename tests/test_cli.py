@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import errno
 import io
 import logging
 import re
@@ -209,6 +210,31 @@ def test_unexpected_error_exits_one(monkeypatch, capsys):
     assert main([str(data("pass.xml")), "--ignore-warnings"]) == 1
     assert "unexpected" in capsys.readouterr().err
     assert main([str(data("pass.xml")), "--continue-on-error"]) == 1
+
+
+class _ClosedPipe(io.StringIO):
+    """Raises on write as Windows does for a pipe whose reader has closed it."""
+
+    def write(self, text):
+        raise OSError(errno.EINVAL, "Invalid argument")
+
+
+@pytest.mark.parametrize("args", [["--continue-on-error"], []])
+def test_windows_closed_stdout_exits_quietly(monkeypatch, capsys, args):
+    monkeypatch.setattr(sys, "platform", "win32")
+    monkeypatch.setattr(sys, "stdout", _ClosedPipe())
+    assert main([str(data("F3_111.xml")), *args]) == 1
+    assert capsys.readouterr().err == ""
+
+
+def test_windows_invalid_file_name_is_reported(monkeypatch, capsys):
+    def invalid_name(self, stream=None):
+        raise OSError(errno.EINVAL, "Invalid argument", "bad?name")
+
+    monkeypatch.setattr(sys, "platform", "win32")
+    monkeypatch.setattr("stationxml_validator.cli.Application.run", invalid_name)
+    assert main([str(data("pass.xml"))]) == 1
+    assert "bad?name" in capsys.readouterr().err
 
 
 def test_module_entry_point():

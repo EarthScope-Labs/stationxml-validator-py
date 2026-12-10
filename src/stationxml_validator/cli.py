@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import contextlib
+import errno
 import logging
 import os
 import re
@@ -192,9 +193,9 @@ class Application:
                 continue
             try:
                 self.write_results(stream, validator.validate(document), document)
-            except BrokenPipeError:
-                raise
             except Exception as exc:
+                if _is_closed_pipe(exc):
+                    raise
                 self._fail(exc)
             stream.flush()
 
@@ -384,13 +385,15 @@ def main(argv: list[str] | None = None) -> int:
             Application(command_line).run()
         except SystemExit as exc:
             return exc.code if isinstance(exc.code, int) else 1
-        except BrokenPipeError:
-            raise
         except Exception as exc:
+            if _is_closed_pipe(exc):
+                raise
             LOGGER.error(exception_message(exc))
             return 1
         return 0
-    except BrokenPipeError:
+    except OSError as exc:
+        if not _is_closed_pipe(exc):
+            raise
         _discard_stdout()
         return 1
     finally:
@@ -398,6 +401,22 @@ def main(argv: list[str] | None = None) -> int:
         PACKAGE_LOGGER.setLevel(level)
         PACKAGE_LOGGER.propagate = propagate
         sys.stdout.flush()
+
+
+def _is_closed_pipe(exc: BaseException) -> bool:
+    """Whether ``exc`` is a write to a pipe whose reader has closed it.
+
+    Windows reports this as ``EINVAL`` rather than ``EPIPE``; errors opening a
+    file carry its name and are excluded.
+    """
+    if isinstance(exc, BrokenPipeError):
+        return True
+    return (
+        sys.platform == "win32"
+        and isinstance(exc, OSError)
+        and exc.errno == errno.EINVAL
+        and exc.filename is None
+    )
 
 
 def _discard_stdout() -> None:
