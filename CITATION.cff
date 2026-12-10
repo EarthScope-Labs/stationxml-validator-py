@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata from this file."
+title: "stationxml-validator: FDSN StationXML validator for Python"
+type: software
+authors:
+  - name: "EarthScope Consortium"
+  - family-names: Trabant
+    given-names: Chad
+    orcid: "https://orcid.org/0000-0002-6184-3568"
+    affiliation: "EarthScope Consortium"
+license: Apache-2.0
+repository-code: "https://github.com/EarthScope/stationxml-validator-py"
+version: 0.1.0
+date-released: "2026-12-10"
+keywords:
+  - seismology
+  - StationXML
+  - FDSN
+  - metadata
+  - validation
+references:
+  - type: software
+    title: "FDSN StationXML Validator"
+    authors:
+      - family-names: Suleiman
+        given-names: Yazan
+      - family-names: Ronan
+        given-names: Tim
+    repository-code: "https://github.com/iris-edu/stationxml-validator"
+    version: 1.9.0
+    license: GPL-3.0-or-later

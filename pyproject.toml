@@ -1,0 +1,71 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "stationxml-validator"
+dynamic = ["version"]
+description = "Validate FDSN StationXML against the FDSN schema and EarthScope metadata rules, and check RESP and SAC PZ responses with numerical response rules"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [{ name = "EarthScope Consortium" }]
+keywords = ["seismology", "stationxml", "fdsn", "metadata", "validation", "resp", "sac", "instrument response"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Topic :: Scientific/Engineering",
+]
+dependencies = ["lxml>=4.9", "seismic-response>=0.3"]
+
+[project.optional-dependencies]
+seed = ["obspy>=1.4"]
+test = ["pytest>=9", "pytest-cov>=7"]
+dev = ["stationxml-validator[test]", "ruff>=0.17,<0.18", "build", "twine"]
+
+[project.scripts]
+stationxml-validator = "stationxml_validator.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/EarthScope/stationxml-validator-py"
+Source = "https://github.com/EarthScope/stationxml-validator-py"
+Issues = "https://github.com/EarthScope/stationxml-validator-py/issues"
+Changelog = "https://github.com/EarthScope/stationxml-validator-py/blob/main/CHANGELOG.md"
+
+[tool.hatch.version]
+path = "src/stationxml_validator/_version.py"
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "tools", "README.md", "CHANGELOG.md", "deviations.md", "LICENSE", "CITATION.cff"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/stationxml_validator"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.coverage.run]
+source = ["stationxml_validator"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
+ignore = ["SIM102", "SIM114", "E501"]

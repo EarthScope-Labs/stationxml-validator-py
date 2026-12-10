@@ -1,0 +1,31 @@
+{
+  "title": "stationxml-validator: FDSN StationXML validator for Python",
+  "description": "Validates FDSN StationXML metadata against the FDSN StationXML schema and the EarthScope metadata completeness rules, and checks StationXML, dataless SEED, RESP and SAC PZ responses.",
+  "upload_type": "software",
+  "license": "Apache-2.0",
+  "creators": [
+    {
+      "name": "EarthScope Consortium"
+    },
+    {
+      "name": "Trabant, Chad",
+      "orcid": "0000-0002-6184-3568",
+      "affiliation": "EarthScope Consortium"
+    }
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/EarthScope/stationxml-validator-py",
+      "relation": "isSupplementTo",
+      "resource_type": "software",
+      "scheme": "url"
+    }
+  ],
+  "keywords": [
+    "seismology",
+    "StationXML",
+    "FDSN",
+    "metadata",
+    "validation"
+  ]
+}
