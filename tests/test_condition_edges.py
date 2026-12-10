@@ -145,7 +145,7 @@ def test_distance_of_coincident_and_close_channels_is_finite():
     ]
     condition = DistanceCondition("", margin_km=1)
     assert descriptions(evaluate(condition, station)) == [
-        "Distance between Sta: STA and Chan: BHN Loc: 00 is expected to be less than 1 km but is 1.1000003237248543 km"
+        "Distance between Sta: STA and Chan: BHN Loc: 00 is expected to be less than 1 km but is 1.100 km"
     ]
 
 

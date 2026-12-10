@@ -196,7 +196,7 @@ class DistanceCondition(Condition):
                     Violation.warning(
                         f"Distance between Sta: {station.code} and Chan: "
                         f"{channel.code} Loc: {channel.location_code} is expected "
-                        f"to be less than {self.margin_km} km but is {distance} km"
+                        f"to be less than {self.margin_km} km but is {distance:.3f} km"
                     )
                 )
         return violations

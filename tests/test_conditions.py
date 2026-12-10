@@ -253,7 +253,7 @@ DESCRIPTION_CASES = [
     # Condition222Test
     ("F1_222.xml", "station", lambda: DistanceCondition("", margin_km=1),
      ["Distance between Sta: TPASS and Chan: BDF Loc: 00 is expected to be less than 1 km but "
-      "is 10229.933251299402 km"]),
+      "is 10229.933 km"]),
     # Condition223Test
     ("F1_223.xml", "station", lambda: StationElevationCondition(""),
      ["Elevation between Sta: TPASS and Chan: BDF Loc: 00 is expected to be less than 1000 m "
