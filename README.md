@@ -1,5 +1,11 @@
 # stationxml-validator
 
+[![PyPI](https://img.shields.io/pypi/v/stationxml-validator.svg)](https://pypi.org/project/stationxml-validator/)
+[![Python versions](https://img.shields.io/pypi/pyversions/stationxml-validator.svg)](https://pypi.org/project/stationxml-validator/)
+[![CI](https://github.com/EarthScope-Labs/stationxml-validator-py/actions/workflows/ci.yml/badge.svg)](https://github.com/EarthScope-Labs/stationxml-validator-py/actions/workflows/ci.yml)
+[![License](https://img.shields.io/pypi/l/stationxml-validator.svg)](LICENSE)
+[![DOI](https://zenodo.org/badge/1490824965.svg)](https://zenodo.org/badge/latestdoi/1490824965)
+
 Validate [FDSN StationXML](https://www.fdsn.org/xml/station/) metadata against the FDSN StationXML 1.1 schema and
 the EarthScope metadata completeness rules, and check the responses of StationXML, dataless SEED, SEED RESP and SAC
 poles-and-zeros files. Responses are read and evaluated with
