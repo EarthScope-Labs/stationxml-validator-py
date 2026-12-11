@@ -10,7 +10,7 @@ authors:
     affiliation: "EarthScope Consortium"
 license: Apache-2.0
 repository-code: "https://github.com/EarthScope/stationxml-validator-py"
-version: 0.1.0
+version: 0.1.1
 date-released: "2026-12-10"
 keywords:
   - seismology
